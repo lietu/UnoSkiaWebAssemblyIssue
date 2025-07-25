@@ -41,17 +41,17 @@ public partial class App : Application
                     // Uno Platform namespace filter groups
                     // Uncomment individual methods to see more detailed logging
                     //// Generic Xaml events
-                    //logBuilder.XamlLogLevel(LogLevel.Debug);
+                    logBuilder.XamlLogLevel(LogLevel.Debug);
                     //// Layout specific messages
-                    //logBuilder.XamlLayoutLogLevel(LogLevel.Debug);
+                    logBuilder.XamlLayoutLogLevel(LogLevel.Debug);
                     //// Storage messages
-                    //logBuilder.StorageLogLevel(LogLevel.Debug);
+                    logBuilder.StorageLogLevel(LogLevel.Debug);
                     //// Binding related messages
-                    //logBuilder.XamlBindingLogLevel(LogLevel.Debug);
+                    logBuilder.XamlBindingLogLevel(LogLevel.Debug);
                     //// Binder memory references tracking
                     //logBuilder.BinderMemoryReferenceLogLevel(LogLevel.Debug);
                     //// DevServer and HotReload related
-                    //logBuilder.HotReloadCoreLogLevel(LogLevel.Information);
+                    logBuilder.HotReloadCoreLogLevel(LogLevel.Information);
                     //// Debug JS interop
                     //logBuilder.WebAssemblyLogLevel(LogLevel.Debug);
 
@@ -72,10 +72,11 @@ public partial class App : Application
             );
         MainWindow = builder.Window;
 
-        #if DEBUG
+#if DEBUG
         MainWindow.UseStudio();
 #endif
-                MainWindow.SetWindowIcon();
+        // TODO: Uncomment once fix is released
+        // MainWindow.SetWindowIcon();
 
         Host = await builder.NavigateAsync<Shell>();
     }
