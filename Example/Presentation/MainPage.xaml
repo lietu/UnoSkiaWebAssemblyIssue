@@ -14,16 +14,9 @@
       </Grid.RowDefinitions>
       <utu:NavigationBar Content="{Binding Title}" />
 
-      <StackPanel Grid.Row="1"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Spacing="16">
-        <TextBox Text="{Binding Name, Mode=TwoWay}"
-            PlaceholderText="Enter your name:" />
-        <Button Content="Go to Second Page"
-            AutomationProperties.AutomationId="SecondPageButton"
-            Command="{Binding GoToSecond}" />
-      </StackPanel>
+      <Slider Grid.Row="0" x:Name="slider" Header="Slide the slider to see different samples" Minimum="0" Maximum="{x:Bind MaxSampleIndex}" />
+      <local:SKCanvasElementImpl Grid.Row="1" Sample="{x:Bind slider.Value, Mode=OneWay}" />
+
     </Grid>
   </ScrollViewer>
 </Page>
