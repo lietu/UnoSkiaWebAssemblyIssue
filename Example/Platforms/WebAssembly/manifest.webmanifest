@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "Example",
+  "display": "standalone",
+  "name": "Example",
+  "short_name": "Example",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}
